@@ -9,18 +9,7 @@
   </div>
 
   <% if (data.live) { %>
-    <div class="row row-cols-2 row-cols-md-3 g-3">
-      <% for (const post of data.posts) { %>
-        <div class="col">
-          <a href="<%= post.url %>" target="_blank" rel="noopener" class="insta-tile">
-            <img src="<%= post.image %>" alt="<%= post.caption.slice(0, 100) %>" loading="lazy" decoding="async">
-            <% if (post.caption) { %>
-              <span class="insta-caption"><%= post.caption.slice(0, 140) %></span>
-            <% } %>
-          </a>
-        </div>
-      <% } %>
-    </div>
+    <%- include('instagram-grid', { posts: data.posts }) %>
   <% } else { %>
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 justify-content-center">
       <% for (const post of data.posts) { %>

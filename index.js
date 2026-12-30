@@ -9,8 +9,12 @@ const app = express();
 const port = process.env.PORT || 3000;
 
 // Pages and the data each one needs (an object, or an async function returning it).
-// The route is /<page>, except home (/).
+// The route is /<page>, except home, which is served at /.
 const pages = {
+    'home': async () => {
+        const feed = await getInstagramPosts();
+        return { ...feed, posts: feed.posts.slice(0, 3) };
+    },
     'qui-som': {},
     'pans': pans,
     'panologia': {},
@@ -34,12 +38,8 @@ app.use(express.static(__dirname + '/public', {
     },
 }));
 
-app.get('/', (req, res) => {
-    res.render('layout', { page: 'home', data: {} });
-});
-
 for (const [page, source] of Object.entries(pages)) {
-    app.get(`/${page}`, async (req, res, next) => {
+    app.get(page === 'home' ? '/' : `/${page}`, async (req, res, next) => {
         try {
             const data = typeof source === 'function' ? await source() : source;
             res.render('layout', { page, data });

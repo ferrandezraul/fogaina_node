@@ -37,3 +37,16 @@
 <!-- <div style="margin-top: 15px;">
   <img src="images/slideshow/1000x400/vacances2023.jpg" class="d-block w-100" alt="...">
 </div> -->
+
+<% if (data.live) { %>
+  <section class="container py-4">
+    <div class="text-center mb-3">
+      <h2 class="fw-light">Les nostres últimes publicacions</h2>
+      <a href="https://www.instagram.com/fornlafogaina/?hl=es" target="_blank" rel="noopener"
+         class="btn btn-outline-dark rounded-pill px-4 mt-2">
+        <i class="bi bi-instagram me-1"></i> Segueix-nos @fornlafogaina
+      </a>
+    </div>
+    <%- include('instagram-grid', { posts: data.posts }) %>
+  </section>
+<% } %>
