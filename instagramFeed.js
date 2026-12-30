@@ -1,0 +1,52 @@
+const fallbackPosts = require('./postsInstagram.js');
+
+// With INSTAGRAM_USER_ID (system user token, Facebook Login for Business) the
+// Facebook Graph API is used; without it, Instagram Login's /me endpoint.
+function mediaUrl() {
+    const userId = process.env.INSTAGRAM_USER_ID;
+    return userId
+        ? `https://graph.facebook.com/v27.0/${encodeURIComponent(userId)}/media`
+        : 'https://graph.instagram.com/me/media';
+}
+const FIELDS = 'id,media_type,media_url,thumbnail_url,permalink,caption,timestamp';
+const LIMIT = 9;
+const CACHE_MS = 15 * 60 * 1000;
+
+let cache = { posts: null, expires: 0 };
+
+async function fetchLatestPosts(token) {
+    const url = `${mediaUrl()}?fields=${FIELDS}&limit=${LIMIT}&access_token=${encodeURIComponent(token)}`;
+    const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
+    if (!response.ok) {
+        throw new Error(`Instagram API responded ${response.status}`);
+    }
+    const { data } = await response.json();
+    return data.map((post) => ({
+        url: post.permalink,
+        image: post.media_type === 'VIDEO' ? post.thumbnail_url : post.media_url,
+        caption: post.caption || '',
+        timestamp: post.timestamp,
+    }));
+}
+
+// Returns { posts, live }. live=false means the static embeds are used as fallback.
+async function getInstagramPosts() {
+    const token = process.env.INSTAGRAM_TOKEN;
+    if (!token) {
+        return { posts: Object.values(fallbackPosts), live: false };
+    }
+    if (cache.posts && Date.now() < cache.expires) {
+        return { posts: cache.posts, live: true };
+    }
+    try {
+        cache = { posts: await fetchLatestPosts(token), expires: Date.now() + CACHE_MS };
+        return { posts: cache.posts, live: true };
+    } catch (err) {
+        console.error('Instagram feed failed, using fallback:', err.message);
+        // Keep serving the last good result if there is one.
+        if (cache.posts) return { posts: cache.posts, live: true };
+        return { posts: Object.values(fallbackPosts), live: false };
+    }
+}
+
+module.exports = { getInstagramPosts };

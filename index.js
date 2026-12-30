@@ -3,19 +3,20 @@ const compression = require('compression');
 
 const pans = require('./pans.js');
 const categoriasCafeteria = require('./categoriasCafeteria.js');
-const postsInstagram = require('./postsInstagram.js');
+const { getInstagramPosts } = require('./instagramFeed.js');
 
 const app = express();
 const port = process.env.PORT || 3000;
 
-// Pages and the data each one needs. The route is /<page>, except home (/).
+// Pages and the data each one needs (an object, or an async function returning it).
+// The route is /<page>, except home (/).
 const pages = {
     'qui-som': {},
     'pans': pans,
     'panologia': {},
     'disponibilitat': {},
     'cafeteria': categoriasCafeteria,
-    'instagram': postsInstagram,
+    'instagram': getInstagramPosts,
     'on-trobarnos': {},
     'on-mes-trobarnos': {},
 };
@@ -23,15 +24,28 @@ const pages = {
 app.set('view engine', 'ejs');
 
 app.use(compression());
-app.use(express.static(__dirname + '/public', { maxAge: '7d' }));
+// Images rarely change: cache them for a week. CSS/JS keep a short cache so edits show up soon.
+app.use(express.static(__dirname + '/public', {
+    maxAge: '10m',
+    setHeaders: (res, filePath) => {
+        if (/\.(jpe?g|png|webp|svg|ico)$/i.test(filePath)) {
+            res.setHeader('Cache-Control', 'public, max-age=604800');
+        }
+    },
+}));
 
 app.get('/', (req, res) => {
     res.render('layout', { page: 'home', data: {} });
 });
 
-for (const [page, data] of Object.entries(pages)) {
-    app.get(`/${page}`, (req, res) => {
-        res.render('layout', { page, data });
+for (const [page, source] of Object.entries(pages)) {
+    app.get(`/${page}`, async (req, res, next) => {
+        try {
+            const data = typeof source === 'function' ? await source() : source;
+            res.render('layout', { page, data });
+        } catch (err) {
+            next(err);
+        }
     });
 }
 

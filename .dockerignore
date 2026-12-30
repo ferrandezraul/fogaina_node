@@ -6,3 +6,5 @@ awscliv2.zip
 *.md
 Dockerfile
 .dockerignore
+.env
+.env.*

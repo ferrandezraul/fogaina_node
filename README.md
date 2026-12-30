@@ -19,6 +19,24 @@ Call eslint to detect issues:
 npm run lint
 ```
 
+# Instagram feed (`/instagram`)
+The page shows the latest posts of the Instagram account `fornlafogaina`, read from the Instagram API.
+
+Create a `.env` file in the project root (it is git-ignored; `npm start` loads it automatically):
+```
+INSTAGRAM_TOKEN=<system user access token>
+INSTAGRAM_USER_ID=<Instagram account id>
+```
+Both variables are needed. In production (AWS Lambda) set them as environment variables of the function.
+
+If `INSTAGRAM_TOKEN` is missing or the API call fails, the page falls back to the fixed posts in `postsInstagram.js` (shown as Instagram embeds), so it never breaks.
+
+## How it is set up
+- `instagramFeed.js` calls `https://graph.facebook.com/v27.0/<INSTAGRAM_USER_ID>/media` and keeps the result in memory for 15 minutes to avoid calling the API on every visit. Without `INSTAGRAM_USER_ID` it uses `https://graph.instagram.com/me/media` (Instagram Login tokens).
+- The token is a **system user** token of the Meta Business portfolio (never expires), with the permission `instagram_basic`. The Meta app `lafogaina` and the Instagram account are assigned to that system user with full control.
+- To create a new token: [business.facebook.com](https://business.facebook.com) > Settings > Users > System users > select the user > *Generate token* (app `lafogaina`, expiration *Never*, permission `instagram_basic`). Meta shows the token only once.
+- The Instagram account must be a professional account (Business or Creator) and public.
+
 # Deployment to AWS
 
 Guide from https://docs.aws.amazon.com/lambda/latest/dg/nodejs-image.html#nodejs-image-instructions
@@ -29,7 +47,7 @@ https://docs.docker.com/engine/install/ubuntu/
 
 Build docker image:
 ```
-docker build -t fogaina:test .
+docker build --platform linux/amd64 -t fogaina:test .
 ```
 
 Test the image locally:
@@ -55,7 +73,7 @@ aws ecr --profile fogaina get-login-password --region eu-west-3 | docker login -
 
 Update your docker image:
 ```
-docker build -t fogainalambdafunction:latest .
+docker build --platform linux/amd64 -t fogainalambdafunction:latest .
 ```
 
 Tag the docker image: 
