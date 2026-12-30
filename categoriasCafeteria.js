@@ -1,5 +1,5 @@
 
-exports.categoriasCafeteria = {
+module.exports = {
     "cerveses": {
         name: "Cerveses",
         description: "La fermentació és la nostra passió. No hi ha res com un aliment viu que per força s'ha de tractar amb cura. Per això recolzem els artesans del món de la cervesa. Aquí a La Fogaina trobaràs cerveses de La Calabera Cooperativa de Sant Joan de les Abadeses, de Les Clandestines de Montferrí a Tarragona i de Santa Pau, d'aquí, de La Garrotxa. Deixa't sorprendre amb la proposta del tirador!",

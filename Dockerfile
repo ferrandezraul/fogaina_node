@@ -4,6 +4,6 @@ ENV PORT=3000
 WORKDIR "/var/task"
 ADD package.json /var/task/package.json
 ADD package-lock.json /var/task/package-lock.json
-RUN npm install --omit=dev
+RUN npm ci --omit=dev
 ADD . /var/task
 CMD ["node", "index.js"]

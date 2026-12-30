@@ -1,5 +1,5 @@
 
-exports.postsInstagram = {
+module.exports = {
     "6": {
         url: "https://www.instagram.com/p/C6G2-scCzl6/?utm_source=ig_embed&amp;utm_campaign=loading",
         description: "histories"

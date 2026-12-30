@@ -1,51 +1,48 @@
+const express = require('express');
+const compression = require('compression');
+
 const pans = require('./pans.js');
 const categoriasCafeteria = require('./categoriasCafeteria.js');
 const postsInstagram = require('./postsInstagram.js');
 
-const express = require('express');
-
 const app = express();
-
 const port = process.env.PORT || 3000;
+
+// Pages and the data each one needs. The route is /<page>, except home (/).
+const pages = {
+    'qui-som': {},
+    'pans': pans,
+    'panologia': {},
+    'disponibilitat': {},
+    'cafeteria': categoriasCafeteria,
+    'instagram': postsInstagram,
+    'on-trobarnos': {},
+    'on-mes-trobarnos': {},
+};
 
 app.set('view engine', 'ejs');
 
-app.use(express.static(__dirname + '/public'));
+app.use(compression());
+app.use(express.static(__dirname + '/public', { maxAge: '7d' }));
 
 app.get('/', (req, res) => {
     res.render('layout', { page: 'home', data: {} });
 });
 
-app.get('/qui-som', (req, res) => {
-    res.render('layout', { page: 'qui-som', data: {} });
+for (const [page, data] of Object.entries(pages)) {
+    app.get(`/${page}`, (req, res) => {
+        res.render('layout', { page, data });
+    });
+}
+
+app.use((req, res) => {
+    res.status(404).render('layout', { page: 'not-found', data: {} });
 });
 
-app.get('/pans', (req, res) => {
-    res.render('layout', { page: 'pans', data: pans});
-});
-
-app.get('/panologia', (req, res) => {
-    res.render('layout', { page: 'panologia', data: {} });
-});
-
-app.get('/disponibilitat', (req, res) => {
-    res.render('layout', { page: 'disponibilitat', data: {} });
-});
-
-app.get('/cafeteria', (req, res) => {
-    res.render('layout', { page: 'cafeteria', data: categoriasCafeteria });
-});
-
-app.get('/instagram', (req, res) => {
-    res.render('layout', { page: 'instagram', data: postsInstagram });
-});
-
-app.get('/on-trobarnos', (req, res) => {
-    res.render('layout', { page: 'on-trobarnos', data: {} });
-});
-
-app.get('/on-mes-trobarnos', (req, res) => {
-    res.render('layout', { page: 'on-mes-trobarnos', data: {}});
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+    console.error(err);
+    res.status(500).send('Error intern del servidor');
 });
 
 app.listen(port, () => {

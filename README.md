@@ -81,3 +81,40 @@ aws lambda --profile fogaina create-function --function-name fogaina --package-t
 Lambda creada y puedo invocarla:
 aws lambda --profile fogaina invoke --function-name fogaina response.json
 
+# Convert images
+
+Aumentar
+```
+convert IMG_1856.jpg -resize '1000x400' -gravity center -extent 1000x400  test.jpg
+```
+
+Disminuir
+```
+convert IMG_1856.png -resize '1920x1200^' -gravity center  -crop '1920x1200+0+0' test.png	
+```
+
+# Upgrade node version
+
+Upgrade your node version with nvm and set it as default:
+```
+nvm list
+nvm install 18.12.1
+nvm alias default 18.12.1
+```
+
+Update the node engine in your package.json.
+Remove your node_modules folder.
+Run nvm install
+In case of dependency errors, try to fix them one by one. 
+
+Remember to check that the npm and the node version you use are compatible.
+
+# Add closed due to vacation
+
+Check github log "Add close due to holidays"
+An easy way is to add at the end of your views/home.ejs file the following code (i.e. image with info):
+```
+<div style="margin-top: 15px;">
+  <img src="images/slideshow/1000x400/vacances2023.jpg" class="d-block w-100" alt="...">
+</div>
+```
