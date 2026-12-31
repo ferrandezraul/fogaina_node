@@ -50,9 +50,20 @@ Build docker image:
 docker build --platform linux/amd64 -t fogaina:test .
 ```
 
-Test the image locally:
+Test the image locally. The image does not contain the `.env` file (it is excluded in `.dockerignore` so the token is never baked into the image), so pass it when running the container:
 ```
-docker run -p 3000:3000 fogaina:test
+docker run -p 3000:3000 --env-file .env fogaina:test
+```
+Without `--env-file` the Instagram variables are empty and the app uses the fallback posts. In a `.env` used with `--env-file`, write the values without quotes (`INSTAGRAM_TOKEN=abc`), because Docker keeps the quotes as part of the value.
+
+Check that the variables reach the container:
+```
+docker run --rm --env-file .env fogaina:test node -e "console.log(!!process.env.INSTAGRAM_TOKEN, process.env.INSTAGRAM_USER_ID)"
+```
+
+In AWS Lambda, set `INSTAGRAM_TOKEN` and `INSTAGRAM_USER_ID` in the function configuration (Configuration > Environment variables), or with:
+```
+aws lambda update-function-configuration --function-name fogaina --environment "Variables={INSTAGRAM_TOKEN=<token>,INSTAGRAM_USER_ID=<id>}"
 ```
 
 Login to your AWS console or AWS Acces Portal.
