@@ -19,6 +19,14 @@ Call eslint to detect issues:
 npm run lint
 ```
 
+# Images
+Bread photos (`public/images/pans`) and home slideshow photos (`public/images/slideshow/1000x400`) are served as WebP with a JPG fallback (`<picture>`). After adding or replacing a photo (JPG, max 1000 px wide), generate the WebP variants, otherwise the page shows a broken image:
+```
+pip install Pillow
+python3 scripts/make-webp.py
+```
+The script creates `<name>-500.webp` / `<name>-900.webp` (pans) and `<name>-600.webp` / `<name>-1000.webp` (slideshow), and skips files that are already up to date. Commit the generated files.
+
 # Instagram feed (`/instagram`)
 The page shows the latest posts of the Instagram account `fornlafogaina`, read from the Instagram API.
 

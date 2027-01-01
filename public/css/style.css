@@ -94,3 +94,8 @@
 .insta-tile:hover .insta-caption {
   opacity: 1;
 }
+
+/* Keep the aspect ratio of images that declare width/height attributes */
+.carousel-item img {
+  height: auto;
+}

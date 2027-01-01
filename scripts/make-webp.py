@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Generate the responsive WebP variants used by the <picture> tags.
+
+For every JPG in public/images/pans          -> <name>-500.webp and <name>-900.webp
+For every JPG in public/images/slideshow/1000x400 -> <name>-600.webp and <name>-1000.webp
+Run it after adding or replacing a photo (needs Pillow: pip install Pillow).
+Existing up-to-date files are skipped.
+"""
+import glob
+import os
+from PIL import Image
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', 'images')
+JOBS = [('pans', (500, 900)), (os.path.join('slideshow', '1000x400'), (600, 1000))]
+QUALITY = 78
+
+for folder, widths in JOBS:
+    for src in sorted(glob.glob(os.path.join(ROOT, folder, '*.jpg'))):
+        base = src[:-4]
+        image = None
+        for width in widths:
+            dest = f'{base}-{width}.webp'
+            if os.path.exists(dest) and os.path.getmtime(dest) >= os.path.getmtime(src):
+                continue
+            image = image or Image.open(src).convert('RGB')
+            resized = image if image.width <= width else image.resize(
+                (width, round(image.height * width / image.width)), Image.LANCZOS)
+            resized.save(dest, 'WEBP', quality=QUALITY, method=6)
+            print('created', os.path.relpath(dest, ROOT))

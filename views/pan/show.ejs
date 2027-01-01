@@ -23,8 +23,14 @@
 
                 <% for (var i = 0; i < pan.images.length; i++){ %> 
 
+                    <% const base = pan.images[i].replace(/\.jpg$/i, ''); %>
+                    <% const priority = i == 0 && typeof eager !== 'undefined' && eager; %>
                     <div class="carousel-item<%= i == 0 ? ' active' : '' %>">
-                        <img src='<%= pan.images[i] %>' class="d-block w-100" alt='<%= pan.name %>' loading="lazy" decoding="async">
+                        <picture>
+                            <source type="image/webp" srcset="<%= base %>-500.webp 500w, <%= base %>-900.webp 900w" sizes="(min-width: 768px) 33vw, 100vw">
+                            <img src='<%= pan.images[i] %>' class="d-block w-100" alt='<%= pan.name %>' width="1000" height="625"
+                                <% if (priority) { %>fetchpriority="high"<% } else { %>loading="lazy"<% } %> decoding="async">
+                        </picture>
                     </div>
                 <% } %>
 
