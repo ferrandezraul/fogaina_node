@@ -2,7 +2,7 @@
 """Generate the responsive WebP variants used by the <picture> tags.
 
 For every JPG in public/images/pans          -> <name>-500.webp and <name>-900.webp
-For every JPG in public/images/slideshow/1000x400 -> <name>-600.webp and <name>-1000.webp
+For every JPG in public/images/slideshow/1000x400 and 1000x600workers -> <name>-600.webp and <name>-1000.webp
 Run it after adding or replacing a photo (needs Pillow: pip install Pillow).
 Existing up-to-date files are skipped.
 """
@@ -11,7 +11,11 @@ import os
 from PIL import Image
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', 'images')
-JOBS = [('pans', (500, 900)), (os.path.join('slideshow', '1000x400'), (600, 1000))]
+JOBS = [
+    ('pans', (500, 900)),
+    (os.path.join('slideshow', '1000x400'), (600, 1000)),
+    (os.path.join('slideshow', '1000x600workers'), (600, 1000)),
+]
 QUALITY = 78
 
 for folder, widths in JOBS:

@@ -1,243 +1,36 @@
 <div class="container">
-  <div
-    id="carouselExampleIndicators"
-    class="carousel slide mb-4"
-    data-bs-ride="carousel"
-  >
+  <% const photos = ['colla_guay', 'panaderia_grupo', 'chicas', 'chica3', 'chica2', 'chica', 'angelillo', 'diana', 'joana', 'emili', 'chico', 'chica4', 'chico2', 'panaderos', 'moreno', 'colla_inicios']; %>
+  <div id="carouselWorkers" class="carousel slide carousel-fixed mb-4" data-bs-ride="carousel">
     <div class="carousel-indicators">
-      <button
-        type="button"
-        data-bs-target="#carouselExampleIndicators"
-        data-bs-slide-to="0"
-        class="active"
-        aria-current="true"
-        aria-label="Slide 1"
-      ></button>
-      <button
-        type="button"
-        data-bs-target="#carouselExampleIndicators"
-        data-bs-slide-to="1"
-        aria-label="Slide 2"
-      ></button>
-      <button
-        type="button"
-        data-bs-target="#carouselExampleIndicators"
-        data-bs-slide-to="2"
-        aria-label="Slide 3"
-      ></button>
-      <button
-        type="button"
-        data-bs-target="#carouselExampleIndicators"
-        data-bs-slide-to="3"
-        aria-label="Slide 4"
-      ></button>
-      <button
-        type="button"
-        data-bs-target="#carouselExampleIndicators"
-        data-bs-slide-to="4"
-        aria-label="Slide 5"
-      ></button>
-      <button
-        type="button"
-        data-bs-target="#carouselExampleIndicators"
-        data-bs-slide-to="5"
-        aria-label="Slide 6"
-      ></button>
-      <button
-        type="button"
-        data-bs-target="#carouselExampleIndicators"
-        data-bs-slide-to="6"
-        aria-label="Slide 7"
-      ></button>
-      <button
-        type="button"
-        data-bs-target="#carouselExampleIndicators"
-        data-bs-slide-to="7"
-        aria-label="Slide 8"
-      ></button>
-      <button
-        type="button"
-        data-bs-target="#carouselExampleIndicators"
-        data-bs-slide-to="8"
-        aria-label="Slide 9"
-      ></button>
-      <button
-        type="button"
-        data-bs-target="#carouselExampleIndicators"
-        data-bs-slide-to="9"
-        aria-label="Slide 10"
-      ></button>
-      <button
-        type="button"
-        data-bs-target="#carouselExampleIndicators"
-        data-bs-slide-to="10"
-        aria-label="Slide 11"
-      ></button>
-      <button
-        type="button"
-        data-bs-target="#carouselExampleIndicators"
-        data-bs-slide-to="11"
-        aria-label="Slide 12"
-      ></button>
-      <button
-        type="button"
-        data-bs-target="#carouselExampleIndicators"
-        data-bs-slide-to="12"
-        aria-label="Slide 13"
-      ></button>
-      <button
-        type="button"
-        data-bs-target="#carouselExampleIndicators"
-        data-bs-slide-to="13"
-        aria-label="Slide 14"
-      ></button>
-      <button
-        type="button"
-        data-bs-target="#carouselExampleIndicators"
-        data-bs-slide-to="14"
-        aria-label="Slide 15"
-      ></button>
-      <button
-        type="button"
-        data-bs-target="#carouselExampleIndicators"
-        data-bs-slide-to="15"
-        aria-label="Slide 16"
-      ></button>
+      <% photos.forEach((photo, i) => { %>
+        <button type="button" data-bs-target="#carouselWorkers" data-bs-slide-to="<%= i %>"
+          <% if (i === 0) { %>class="active" aria-current="true"<% } %> aria-label="Foto <%= i + 1 %>"></button>
+      <% }) %>
     </div>
     <div class="carousel-inner">
-      <div class="carousel-item active">
-        <img
-          src="images/slideshow/1000x600workers/colla_guay.jpg"
-          class="d-block w-100"
-          alt="..."
-        />
-      </div>
-      <div class="carousel-item">
-        <img
-          src="images/slideshow/1000x600workers/panaderia_grupo.jpg"
-          class="d-block w-100"
-          alt="..."
-        />
-      </div>
-      <div class="carousel-item">
-        <img
-          src="images/slideshow/1000x600workers/chicas.jpg"
-          class="d-block w-100"
-          alt="..."
-        />
-      </div>
-      <div class="carousel-item">
-        <img
-          src="images/slideshow/1000x600workers/chica3.jpg"
-          class="d-block w-100"
-          alt="..."
-        />
-      </div>
-      <div class="carousel-item">
-        <img
-          src="images/slideshow/1000x600workers/chica2.jpg"
-          class="d-block w-100"
-          alt="..."
-        />
-      </div>
-      <div class="carousel-item">
-        <img
-          src="images/slideshow/1000x600workers/chica.jpg"
-          class="d-block w-100"
-          alt="..."
-        />
-      </div>
-      <div class="carousel-item">
-        <img
-          src="images/slideshow/1000x600workers/angelillo.jpg"
-          class="d-block w-100"
-          alt="..."
-        />
-      </div>
-      <div class="carousel-item">
-        <img
-          src="images/slideshow/1000x600workers/diana.jpg"
-          class="d-block w-100"
-          alt="..."
-        />
-      </div>
-      <div class="carousel-item">
-        <img
-          src="images/slideshow/1000x600workers/joana.jpg"
-          class="d-block w-100"
-          alt="..."
-        />
-      </div>
-      <div class="carousel-item">
-        <img
-          src="images/slideshow/1000x600workers/emili.jpg"
-          class="d-block w-100"
-          alt="..."
-        />
-      </div>
-      <div class="carousel-item">
-        <img
-          src="images/slideshow/1000x600workers/chico.jpg"
-          class="d-block w-100"
-          alt="..."
-        />
-      </div>
-      <div class="carousel-item">
-        <img
-          src="images/slideshow/1000x600workers/chica4.jpg"
-          class="d-block w-100"
-          alt="..."
-        />
-      </div>
-      <div class="carousel-item">
-        <img
-          src="images/slideshow/1000x600workers/chico2.jpg"
-          class="d-block w-100"
-          alt="..."
-        />
-      </div>
-      <div class="carousel-item">
-        <img
-          src="images/slideshow/1000x600workers/panaderos.jpg"
-          class="d-block w-100"
-          alt="..."
-        />
-      </div>
-      <div class="carousel-item">
-        <img
-          src="images/slideshow/1000x600workers/moreno.jpg"
-          class="d-block w-100"
-          alt="..."
-        />
-      </div>
-      <div class="carousel-item">
-        <img
-          src="images/slideshow/1000x600workers/colla_inicios.jpg"
-          class="d-block w-100"
-          alt="..."
-        />
-      </div>
+      <% photos.forEach((photo, i) => { %>
+        <div class="carousel-item<%= i === 0 ? ' active' : '' %>">
+          <picture>
+            <source type="image/webp" sizes="(min-width: 1200px) 1140px, 100vw"
+              srcset="images/slideshow/1000x600workers/<%= photo %>-600.webp 600w, images/slideshow/1000x600workers/<%= photo %>-1000.webp 1000w">
+            <img src="images/slideshow/1000x600workers/<%= photo %>.jpg" class="d-block w-100" alt="L'equip de La Fogaina"
+              decoding="async" fetchpriority="<%= i === 0 ? 'high' : 'low' %>">
+          </picture>
+        </div>
+      <% }) %>
     </div>
-    <button
-      class="carousel-control-prev"
-      type="button"
-      data-bs-target="#carouselExampleIndicators"
-      data-bs-slide="prev">
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselWorkers" data-bs-slide="prev">
       <span class="carousel-control-prev-icon" aria-hidden="true"></span>
       <span class="visually-hidden">Previous</span>
     </button>
-    <button
-      class="carousel-control-next"
-      type="button"
-      data-bs-target="#carouselExampleIndicators"
-      data-bs-slide="next">
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselWorkers" data-bs-slide="next">
       <span class="carousel-control-next-icon" aria-hidden="true"></span>
       <span class="visually-hidden">Next</span>
     </button>
   </div>
-
+  <p class="fst-italic small text-muted">Publicat al 2024</p>
   <p>
-    Aquest any la Fogaina ja té 12anys de vida! Va néixer en un primer moment d'una necessitat econòmica familiar de sortir de la precarietat laboral i aconseguir una estabilitat econòmica.
+    Aquest any la Fogaina ja té 12 anys de vida! Va néixer en un primer moment d'una necessitat econòmica familiar de sortir de la precarietat laboral i aconseguir una estabilitat econòmica.
   </p>
   <p>
     Va ser el 2011, quan l'Àngel, l'Emma i família acabaven d'aterrar a la Vall d'en Bas (Garrotxa).Va començar com un projecte familiar, tirant-se a la piscina de muntar un forn de llenya i un obrador amb botiga per a poder treure's un sou. De mica en mica, i no de forma fàcil, van anar aprenent l'ofici i consolidant les bases de La Fogaina.

@@ -104,3 +104,18 @@
   color: #6c757d;
   opacity: 0.5;
 }
+
+/* Carousel with photos of different sizes: fixed frame, photos never upscaled */
+.carousel-fixed .carousel-item {
+  height: clamp(220px, 45vw, 500px);
+  background: #f4f1ec;
+}
+.carousel-fixed picture {
+  display: block;
+  height: 100%;
+}
+.carousel-fixed .carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: scale-down;
+}
