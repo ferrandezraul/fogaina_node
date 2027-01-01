@@ -8,3 +8,5 @@ Dockerfile
 .dockerignore
 .env
 .env.*
+.env_template
+.deploy-to-aws.sh

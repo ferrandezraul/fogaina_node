@@ -22,7 +22,11 @@ npm run lint
 # Instagram feed (`/instagram`)
 The page shows the latest posts of the Instagram account `fornlafogaina`, read from the Instagram API.
 
-Create a `.env` file in the project root (it is git-ignored; `npm start` loads it automatically):
+Create a `.env` file in the project root by copying the template (`.env` is git-ignored; `npm start` loads it automatically):
+```
+cp .env_template .env
+```
+and fill in at least:
 ```
 INSTAGRAM_TOKEN=<system user access token>
 INSTAGRAM_USER_ID=<Instagram account id>
@@ -38,6 +42,23 @@ If `INSTAGRAM_TOKEN` is missing or the API call fails, the page falls back to th
 - The Instagram account must be a professional account (Business or Creator) and public.
 
 # Deployment to AWS
+## Deploy script (`.deploy-to-aws.sh`)
+The script builds the image, pushes it to ECR and updates the Lambda function and its environment variables. It contains no secrets: everything comes from the `.env` file next to it (the same file used by the app; see `.env_template`):
+```
+AWS_REGION=eu-west-3
+AWS_PROFILE=<aws cli profile of the account>
+ECR_REPOSITORY=<ecr repository name>
+LAMBDA_FUNCTION=<lambda function name>
+INSTAGRAM_TOKEN=<system user access token>
+INSTAGRAM_USER_ID=<Instagram account id>
+```
+To deploy from another computer: clone the repo, copy `.env_template` to `.env`, fill it in, log in with the AWS profile (`aws sso login --profile <profile>`) and run:
+```
+./.deploy-to-aws.sh
+```
+The script stops with a message if `.env` or any variable is missing. The image tag is the short git commit hash, so commit before deploying. `.deploy-to-aws.sh` is listed in `.gitignore`, so copy it by hand to the other computer.
+
+## Manual steps
 
 Guide from https://docs.aws.amazon.com/lambda/latest/dg/nodejs-image.html#nodejs-image-instructions
 
