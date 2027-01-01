@@ -17,6 +17,7 @@ source "$ENV_FILE"
 : "${AWS_PROFILE:?Set AWS_PROFILE in .env}"
 : "${ECR_REPOSITORY:?Set ECR_REPOSITORY in .env}"
 : "${LAMBDA_FUNCTION:?Set LAMBDA_FUNCTION in .env}"
+: "${LAMBDA_ALIAS:?Set LAMBDA_ALIAS in .env}"
 : "${INSTAGRAM_TOKEN:?Set INSTAGRAM_TOKEN in .env}"
 : "${INSTAGRAM_USER_ID:?Set INSTAGRAM_USER_ID in .env}"
 
@@ -51,7 +52,6 @@ echo "Updating Lambda..."
 aws lambda update-function-code \
     --function-name "$LAMBDA_FUNCTION" \
     --image-uri "${ECR_URI}:${IMAGE_TAG}" \
-    --publish \
     --profile "$AWS_PROFILE" \
     --region "$AWS_REGION"
 
@@ -68,7 +68,8 @@ aws lambda update-function-configuration \
     --function-name "$LAMBDA_FUNCTION" \
     --environment "Variables={INSTAGRAM_TOKEN=${INSTAGRAM_TOKEN},INSTAGRAM_USER_ID=${INSTAGRAM_USER_ID}}" \
     --profile "$AWS_PROFILE" \
-    --region "$AWS_REGION"
+    --region "$AWS_REGION" \
+    > /dev/null  # the response echoes the environment variables, including the token
 
 echo "Waiting for configuration update..."
 
@@ -77,4 +78,23 @@ aws lambda wait function-updated-v2 \
     --profile "$AWS_PROFILE" \
     --region "$AWS_REGION"
 
-echo "Deployment completed!"
+# Publish only now, so the version includes the new code AND the environment variables.
+echo "Publishing new version..."
+
+VERSION=$(aws lambda publish-version \
+    --function-name "$LAMBDA_FUNCTION" \
+    --query Version --output text \
+    --profile "$AWS_PROFILE" \
+    --region "$AWS_REGION")
+
+echo "Pointing alias ${LAMBDA_ALIAS} to version ${VERSION}..."
+
+aws lambda update-alias \
+    --function-name "$LAMBDA_FUNCTION" \
+    --name "$LAMBDA_ALIAS" \
+    --function-version "$VERSION" \
+    --profile "$AWS_PROFILE" \
+    --region "$AWS_REGION" \
+    > /dev/null
+
+echo "Deployment completed! Version ${VERSION} is live."

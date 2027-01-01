@@ -43,12 +43,13 @@ If `INSTAGRAM_TOKEN` is missing or the API call fails, the page falls back to th
 
 # Deployment to AWS
 ## Deploy script (`.deploy-to-aws.sh`)
-The script builds the image, pushes it to ECR and updates the Lambda function and its environment variables. It contains no secrets: everything comes from the `.env` file next to it (the same file used by the app; see `.env_template`):
+The script builds the image, pushes it to ECR, updates the Lambda function code and its environment variables, and only then publishes a new version and points the alias (`LAMBDA_ALIAS`, `live`) to it. The public URL serves the alias, so without that last step the site keeps running the old version. It contains no secrets: everything comes from the `.env` file next to it (the same file used by the app; see `.env_template`):
 ```
 AWS_REGION=eu-west-3
 AWS_PROFILE=<aws cli profile of the account>
 ECR_REPOSITORY=<ecr repository name>
 LAMBDA_FUNCTION=<lambda function name>
+LAMBDA_ALIAS=live
 INSTAGRAM_TOKEN=<system user access token>
 INSTAGRAM_USER_ID=<Instagram account id>
 ```
