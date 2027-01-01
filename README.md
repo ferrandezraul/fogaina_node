@@ -19,6 +19,14 @@ Call eslint to detect issues:
 npm run lint
 ```
 
+# Versioning
+The version shown at the bottom right of every page comes from `version` in `package.json`. Bump it on every release, before deploying:
+```
+npm version patch --no-git-tag-version   # bug fixes: 2.0.0 -> 2.0.1 (use minor / major when it applies)
+git commit -am "Release v<version>"
+```
+Drop `--no-git-tag-version` if you also want `npm version` to create the commit and the git tag.
+
 # Images
 Bread photos (`public/images/pans`) and home slideshow photos (`public/images/slideshow/1000x400`) are served as WebP with a JPG fallback (`<picture>`). After adding or replacing a photo (JPG, max 1000 px wide), generate the WebP variants, otherwise the page shows a broken image:
 ```

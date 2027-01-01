@@ -6,6 +6,7 @@ const categoriasCafeteria = require('./categoriasCafeteria.js');
 const { getInstagramPosts } = require('./instagramFeed.js');
 
 const app = express();
+app.locals.appVersion = require('./package.json').version;
 const port = process.env.PORT || 3000;
 
 // Pages and the data each one needs (an object, or an async function returning it).

@@ -99,3 +99,8 @@
 .carousel-item img {
   height: auto;
 }
+
+.app-version {
+  color: #6c757d;
+  opacity: 0.5;
+}
