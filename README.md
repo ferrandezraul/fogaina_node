@@ -56,7 +56,7 @@ To deploy from another computer: clone the repo, copy `.env_template` to `.env`,
 ```
 ./.deploy-to-aws.sh
 ```
-The script stops with a message if `.env` or any variable is missing. The image tag is the short git commit hash, so commit before deploying. `.deploy-to-aws.sh` is listed in `.gitignore`, so copy it by hand to the other computer.
+It is a bash script: run it as `./.deploy-to-aws.sh` or `bash .deploy-to-aws.sh`, not with `sh` (on Ubuntu `sh` is dash and fails with "Bad substitution"). The script stops with a message if `.env` or any variable is missing. The image tag is the short git commit hash, so commit before deploying. `.deploy-to-aws.sh` is listed in `.gitignore`, so copy it by hand to the other computer.
 
 ## Manual steps
 
