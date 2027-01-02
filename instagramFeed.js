@@ -25,6 +25,14 @@ function cleanCaption(caption) {
     return hashtags >= 2 || match[1].includes('\n') ? text.slice(0, match.index).trim() : text;
 }
 
+const dateFormat = new Intl.DateTimeFormat('ca-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
+
+// "2025-03-12T10:00:00+0000" -> "12 de març del 2025" ('' if the date is missing or invalid)
+function formatDate(timestamp) {
+    const date = new Date(timestamp);
+    return Number.isNaN(date.getTime()) ? '' : dateFormat.format(date);
+}
+
 async function fetchLatestPosts(token) {
     const url = `${mediaUrl()}?fields=${FIELDS}&limit=${LIMIT}&access_token=${encodeURIComponent(token)}`;
     const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
@@ -36,8 +44,10 @@ async function fetchLatestPosts(token) {
         url: post.permalink,
         image: post.media_type === 'VIDEO' ? post.thumbnail_url : post.media_url,
         isVideo: post.media_type === 'VIDEO',
+        isCarousel: post.media_type === 'CAROUSEL_ALBUM',
         caption: cleanCaption(post.caption),
         timestamp: post.timestamp,
+        dateLabel: formatDate(post.timestamp),
     }));
 }
 
@@ -61,4 +71,4 @@ async function getInstagramPosts() {
     }
 }
 
-module.exports = { getInstagramPosts, cleanCaption };
+module.exports = { getInstagramPosts, cleanCaption, formatDate };
