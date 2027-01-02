@@ -4,9 +4,13 @@ const compression = require('compression');
 const pans = require('./pans.js');
 const categoriasCafeteria = require('./categoriasCafeteria.js');
 const { getInstagramPosts } = require('./instagramFeed.js');
+const business = require('./business.js');
+const seo = require('./seo.js');
 
 const app = express();
 app.locals.appVersion = require('./package.json').version;
+app.locals.business = business;
+app.locals.formatShift = seo.formatShift;
 const port = process.env.PORT || 3000;
 
 // Pages and the data each one needs (an object, or an async function returning it).
@@ -14,7 +18,7 @@ const port = process.env.PORT || 3000;
 const pages = {
     'home': async () => {
         const feed = await getInstagramPosts();
-        return { ...feed, posts: feed.posts.slice(0, 3) };
+        return { ...feed, posts: feed.posts.slice(0, 4) };
     },
     'qui-som': {},
     'pans': pans,
@@ -39,11 +43,19 @@ app.use(express.static(__dirname + '/public', {
     },
 }));
 
+app.get('/robots.txt', (req, res) => {
+    res.type('text/plain').send(seo.robotsTxt());
+});
+
+app.get('/sitemap.xml', (req, res) => {
+    res.type('application/xml').send(seo.sitemapXml());
+});
+
 for (const [page, source] of Object.entries(pages)) {
-    app.get(page === 'home' ? '/' : `/${page}`, async (req, res, next) => {
+    app.get(seo.pathOf(page), async (req, res, next) => {
         try {
             const data = typeof source === 'function' ? await source() : source;
-            res.render('layout', { page, data });
+            res.render('layout', { page, data, meta: seo.metaFor(page), jsonLd: seo.jsonLdFor(page, data) });
         } catch (err) {
             next(err);
         }
@@ -51,7 +63,7 @@ for (const [page, source] of Object.entries(pages)) {
 }
 
 app.use((req, res) => {
-    res.status(404).render('layout', { page: 'not-found', data: {} });
+    res.status(404).render('layout', { page: 'not-found', data: {}, meta: seo.metaFor('not-found'), jsonLd: [] });
 });
 
 // eslint-disable-next-line no-unused-vars

@@ -1,6 +1,6 @@
 {
   "name": "fogaina",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "",
   "main": "index.js",
   "engines": {
@@ -10,7 +10,7 @@
   "scripts": {
     "lint": "eslint .",
     "start": "node --env-file-if-exists=.env index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node scripts/check-seo.js"
   },
   "author": "",
   "license": "ISC",

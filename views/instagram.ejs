@@ -9,7 +9,7 @@
   </div>
 
   <% if (data.live) { %>
-    <%- include('instagram-grid', { posts: data.posts }) %>
+    <%- include('instagram-grid', { posts: data.posts, desktopCount: 9 }) %>
   <% } else { %>
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 justify-content-center">
       <% for (const post of data.posts) { %>

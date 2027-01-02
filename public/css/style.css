@@ -105,12 +105,22 @@
   opacity: 0.5;
 }
 
-/* Carousel with photos of different sizes: fixed frame, photos never upscaled */
+/* Carousel with photos of different sizes: fixed frame, the photo is shown whole
+   (never cropped or upscaled) over a blurred copy of itself. */
 .carousel-fixed .carousel-item {
   height: clamp(220px, 45vw, 500px);
+  overflow: hidden;
   background: #f4f1ec;
 }
+.carousel-fixed .carousel-item::before {
+  content: "";
+  position: absolute;
+  inset: -30px; /* hide the soft edges created by the blur */
+  background: var(--bg) center / cover;
+  filter: blur(24px) brightness(0.9);
+}
 .carousel-fixed picture {
+  position: relative;
   display: block;
   height: 100%;
 }
@@ -118,4 +128,17 @@
   width: 100%;
   height: 100%;
   object-fit: scale-down;
+}
+
+/* Play badge on video posts */
+.insta-play {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 1;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
 }

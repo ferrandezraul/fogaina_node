@@ -9,12 +9,12 @@
     </div>
     <div class="carousel-inner">
       <% photos.forEach((photo, i) => { %>
-        <div class="carousel-item<%= i === 0 ? ' active' : '' %>">
+        <div class="carousel-item<%= i === 0 ? ' active' : '' %>" style="--bg: url('/images/slideshow/1000x600workers/<%= photo %>-blur.webp')">
           <picture>
             <source type="image/webp" sizes="(min-width: 1200px) 1140px, 100vw"
               srcset="images/slideshow/1000x600workers/<%= photo %>-600.webp 600w, images/slideshow/1000x600workers/<%= photo %>-1000.webp 1000w">
             <img src="images/slideshow/1000x600workers/<%= photo %>.jpg" class="d-block w-100" alt="L'equip de La Fogaina"
-              decoding="async" fetchpriority="<%= i === 0 ? 'high' : 'low' %>">
+              decoding="async"<% if (i === 0) { %> fetchpriority="high"<% } %>>
           </picture>
         </div>
       <% }) %>

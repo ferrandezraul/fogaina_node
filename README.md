@@ -27,6 +27,13 @@ git commit -am "Release v<version>"
 ```
 Drop `--no-git-tag-version` if you also want `npm version` to create the commit and the git tag.
 
+# SEO
+- `business.js`: single source for the business data (addresses, phones, opening hours, coordinates). It feeds the footer, `/on-trobarnos` and the JSON-LD. **Change the opening hours only there.**
+- `seo.js`: `<title>`, description and `<h1>` of every page (`pageMeta`), JSON-LD (`Bakery` and `CafeOrCoffeeShop` with opening hours, `Menu` on `/cafeteria`), `robots.txt` and `sitemap.xml`. A new page needs an entry in `pageMeta`, otherwise it is not in the sitemap.
+- The canonical domain is `https://www.lafogaina.com` (set in `business.js`).
+- `npm test` runs `scripts/check-seo.js`, a quick check of the titles, hours, JSON-LD and sitemap.
+- After deploying: verify the domain in [Google Search Console](https://search.google.com/search-console) (TXT record in GoDaddy), submit `https://www.lafogaina.com/sitemap.xml` and test the pages with the [Rich Results Test](https://search.google.com/test/rich-results). The biggest local SEO factor is the Google Business Profile of both locations: keep its name, address, phone and hours identical to the website.
+
 # Images
 Bread photos (`public/images/pans`), home slideshow photos (`public/images/slideshow/1000x400`) and team photos (`public/images/slideshow/1000x600workers`) are served as WebP with a JPG fallback (`<picture>`). After adding or replacing a photo (JPG, max 1000 px wide), generate the WebP variants, otherwise the page shows a broken image:
 ```

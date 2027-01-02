@@ -1,7 +1,11 @@
 <div class="row row-cols-2 row-cols-md-3 g-3">
-  <% for (const post of posts) { %>
-    <div class="col">
+  <%# desktopCount: posts beyond this index are hidden from 768px up (3-column grid), so every row is full %>
+  <% for (const [index, post] of posts.entries()) { %>
+    <div class="col<%= index >= desktopCount ? ' d-md-none' : '' %>">
       <a href="<%= post.url %>" target="_blank" rel="noopener" class="insta-tile">
+        <% if (post.isVideo) { %>
+          <i class="bi bi-play-circle-fill insta-play" role="img" aria-label="Vídeo"></i>
+        <% } %>
         <img src="<%= post.image %>" alt="<%= post.caption.slice(0, 100) %>" loading="lazy" decoding="async">
         <% if (post.caption) { %>
           <span class="insta-caption"><%= post.caption.slice(0, 140) %></span>

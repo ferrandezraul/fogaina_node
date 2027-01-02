@@ -9,7 +9,8 @@ function mediaUrl() {
         : 'https://graph.instagram.com/me/media';
 }
 const FIELDS = 'id,media_type,media_url,thumbnail_url,permalink,caption,timestamp';
-const LIMIT = 9;
+// 10 = 9 for the 3-column desktop grid + 1 so the 2-column mobile grid has no half-empty row.
+const LIMIT = 10;
 const CACHE_MS = 15 * 60 * 1000;
 
 let cache = { posts: null, expires: 0 };
@@ -24,6 +25,7 @@ async function fetchLatestPosts(token) {
     return data.map((post) => ({
         url: post.permalink,
         image: post.media_type === 'VIDEO' ? post.thumbnail_url : post.media_url,
+        isVideo: post.media_type === 'VIDEO',
         caption: post.caption || '',
         timestamp: post.timestamp,
     }));
