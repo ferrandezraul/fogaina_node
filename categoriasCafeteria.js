@@ -7,8 +7,9 @@ module.exports = {
     },
     "te": {
         name: "Te",
-        description: "Els tes s'elaboren al laboratori d'Artesano Natural de Ripoll, que aposten per l'excel·lència de les matèries primeres i amb la seva imaginació i coneixements ens ofereixen propostes genuïnes i exclusives. Més que un laboratori es podria parlar d'un obrador on els gustos, les aromes i els colors són els protagonistes. Pots mirar la carta de tes a <a href='www.art-e-sano.com'>",
-        image: "images/cafeteria/te.jpg"
+        description: "Els tes s'elaboren al laboratori d'Artesano Natural de Ripoll, que aposten per l'excel·lència de les matèries primeres i amb la seva imaginació i coneixements ens ofereixen propostes genuïnes i exclusives. Més que un laboratori es podria parlar d'un obrador on els gustos, les aromes i els colors són els protagonistes. Pots mirar la carta de tes a teartesano.com.",
+        image: "images/cafeteria/te.jpg",
+        link: { label: 'teartesano.com', url: 'https://teartesano.com/' }
     },
     "entrepans": {
         name: "Entrepans",

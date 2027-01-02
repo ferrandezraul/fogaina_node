@@ -15,6 +15,16 @@ const CACHE_MS = 15 * 60 * 1000;
 
 let cache = { posts: null, expires: 0 };
 
+// The publisher's text without the trailing block of #hashtags (noise in a short preview).
+// A single hashtag used as a word at the end of a sentence stays; a block on its own line or 2+ hashtags go.
+function cleanCaption(caption) {
+    const text = (caption || '').trim();
+    const match = text.match(/(\s*)((?:#[\p{L}\p{N}_]+\s*)+)$/u);
+    if (!match) return text;
+    const hashtags = match[2].match(/#/g).length;
+    return hashtags >= 2 || match[1].includes('\n') ? text.slice(0, match.index).trim() : text;
+}
+
 async function fetchLatestPosts(token) {
     const url = `${mediaUrl()}?fields=${FIELDS}&limit=${LIMIT}&access_token=${encodeURIComponent(token)}`;
     const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
@@ -26,7 +36,7 @@ async function fetchLatestPosts(token) {
         url: post.permalink,
         image: post.media_type === 'VIDEO' ? post.thumbnail_url : post.media_url,
         isVideo: post.media_type === 'VIDEO',
-        caption: post.caption || '',
+        caption: cleanCaption(post.caption),
         timestamp: post.timestamp,
     }));
 }
@@ -51,4 +61,4 @@ async function getInstagramPosts() {
     }
 }
 
-module.exports = { getInstagramPosts };
+module.exports = { getInstagramPosts, cleanCaption };

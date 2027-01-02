@@ -10,7 +10,7 @@
   "scripts": {
     "lint": "eslint .",
     "start": "node --env-file-if-exists=.env index.js",
-    "test": "node scripts/check-seo.js"
+    "test": "node scripts/check-seo.js && node scripts/check-instagram.js"
   },
   "author": "",
   "license": "ISC",
