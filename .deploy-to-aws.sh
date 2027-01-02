@@ -4,6 +4,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ENV_FILE="${SCRIPT_DIR}/.env"
+cd "$SCRIPT_DIR"
 
 if [[ ! -f "$ENV_FILE" ]]; then
     echo "Missing $ENV_FILE. Copy .env_template to .env and fill it in." >&2
@@ -21,11 +22,23 @@ source "$ENV_FILE"
 : "${INSTAGRAM_TOKEN:?Set INSTAGRAM_TOKEN in .env}"
 : "${INSTAGRAM_USER_ID:?Set INSTAGRAM_USER_ID in .env}"
 
+# The image tag says "built from this commit", so refuse to build with uncommitted changes.
+# (Files ignored by git, like .env, do not count.)
+if [[ -n "$(git status --porcelain)" ]]; then
+    echo "There are uncommitted changes. Commit them before deploying:" >&2
+    git status --short >&2
+    exit 1
+fi
+
+# Image tag: <version in package.json>_<git commit>, e.g. 2.2.0_512f33b
+APP_VERSION=$(sed -n 's/^  "version": "\(.*\)",$/\1/p' package.json | head -n 1)
+: "${APP_VERSION:?Could not read the version from package.json}"
+IMAGE_TAG="${APP_VERSION}_$(git rev-parse --short HEAD)"
+
 AWS_ACCOUNT_ID=$(aws sts get-caller-identity \
     --profile "$AWS_PROFILE" \
     --query Account --output text)
 
-IMAGE_TAG=$(git rev-parse --short HEAD)
 
 ECR_URI="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPOSITORY}"
 
@@ -97,4 +110,4 @@ aws lambda update-alias \
     --region "$AWS_REGION" \
     > /dev/null
 
-echo "Deployment completed! Version ${VERSION} is live."
+echo "Deployment completed! Image ${IMAGE_TAG} is live as Lambda version ${VERSION}."

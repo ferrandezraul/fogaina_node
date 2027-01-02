@@ -200,3 +200,7 @@ footer.bg-light {
 .availability tr:nth-of-type(even) {
   background: #fbfaf8;
 }
+
+.insta-more:hover {
+  text-decoration: underline !important;
+}

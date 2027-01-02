@@ -60,6 +60,7 @@ If `INSTAGRAM_TOKEN` is missing or the API call fails, the page falls back to th
 
 ## How it is set up
 - `instagramFeed.js` calls `https://graph.facebook.com/v27.0/<INSTAGRAM_USER_ID>/media` and keeps the result in memory for 15 minutes to avoid calling the API on every visit. Without `INSTAGRAM_USER_ID` it uses `https://graph.instagram.com/me/media` (Instagram Login tokens).
+- **Refresh:** the feed is refreshed every **15 minutes** (`CACHE_MS` in `instagramFeed.js`), so a new Instagram post can take up to 15 minutes to show up. Each Lambda instance keeps its own cache, and a cold start empties it. If Instagram fails, the last good result keeps being served (its image links expire after a while). `/instagram` shows the latest 12 posts and the home page the latest 3 (4 on mobile).
 - The token is a **system user** token of the Meta Business portfolio (never expires), with the permission `instagram_basic`. The Meta app `lafogaina` and the Instagram account are assigned to that system user with full control.
 - To create a new token: [business.facebook.com](https://business.facebook.com) > Settings > Users > System users > select the user > *Generate token* (app `lafogaina`, expiration *Never*, permission `instagram_basic`). Meta shows the token only once.
 - The Instagram account must be a professional account (Business or Creator) and public.
@@ -80,7 +81,9 @@ To deploy from another computer: clone the repo, copy `.env_template` to `.env`,
 ```
 ./.deploy-to-aws.sh
 ```
-It is a bash script: run it as `./.deploy-to-aws.sh` or `bash .deploy-to-aws.sh`, not with `sh` (on Ubuntu `sh` is dash and fails with "Bad substitution"). The script stops with a message if `.env` or any variable is missing. The image tag is the short git commit hash, so commit before deploying. `.deploy-to-aws.sh` is listed in `.gitignore`, so copy it by hand to the other computer.
+It is a bash script: run it as `./.deploy-to-aws.sh` or `bash .deploy-to-aws.sh`, not with `sh` (on Ubuntu `sh` is dash and fails with "Bad substitution"). The script stops with a message if `.env` or any variable is missing. The script is in the repository, so `git pull` is enough on the other computer (only `.env` has to be created by hand).
+
+The image is tagged `<version in package.json>_<git commit>`, for example `2.2.0_512f33b` (semver's `2.2.0+512f33b`, with `_` because Docker tags do not allow `+`). The script **aborts if there are uncommitted changes** (new or modified files that git does not ignore), because the tag must say exactly which commit the image was built from. So the release steps are: bump the version (see *Versioning*), commit, and run the script.
 
 ## Manual steps
 

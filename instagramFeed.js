@@ -9,8 +9,9 @@ function mediaUrl() {
         : 'https://graph.instagram.com/me/media';
 }
 const FIELDS = 'id,media_type,media_url,thumbnail_url,permalink,caption,timestamp';
-// 10 = 9 for the 3-column desktop grid + 1 so the 2-column mobile grid has no half-empty row.
-const LIMIT = 10;
+// 12 fills whole rows in both grids of /instagram: 4 rows of 3 (desktop) and 6 rows of 2 (mobile).
+// The home page takes the first 4 (mobile) or 3 (desktop).
+const LIMIT = 12;
 const CACHE_MS = 15 * 60 * 1000;
 
 let cache = { posts: null, expires: 0 };
