@@ -35,9 +35,16 @@ APP_VERSION=$(sed -n 's/^  "version": "\(.*\)",$/\1/p' package.json | head -n 1)
 : "${APP_VERSION:?Could not read the version from package.json}"
 IMAGE_TAG="${APP_VERSION}_$(git rev-parse --short HEAD)"
 
-AWS_ACCOUNT_ID=$(aws sts get-caller-identity \
-    --profile "$AWS_PROFILE" \
-    --query Account --output text)
+# AWS SSO sessions expire after a few hours: if the session is not valid, log in again (opens the browser).
+if ! AWS_ACCOUNT_ID=$(aws sts get-caller-identity \
+        --profile "$AWS_PROFILE" \
+        --query Account --output text 2>/dev/null); then
+    echo "The AWS session for profile ${AWS_PROFILE} is missing or expired. Logging in..."
+    aws sso login --profile "$AWS_PROFILE"
+    AWS_ACCOUNT_ID=$(aws sts get-caller-identity \
+        --profile "$AWS_PROFILE" \
+        --query Account --output text)
+fi
 
 
 ECR_URI="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPOSITORY}"

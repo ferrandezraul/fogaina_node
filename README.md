@@ -81,7 +81,9 @@ To deploy from another computer: clone the repo, copy `.env_template` to `.env`,
 ```
 ./.deploy-to-aws.sh
 ```
-It is a bash script: run it as `./.deploy-to-aws.sh` or `bash .deploy-to-aws.sh`, not with `sh` (on Ubuntu `sh` is dash and fails with "Bad substitution"). The script stops with a message if `.env` or any variable is missing. The script is in the repository, so `git pull` is enough on the other computer (only `.env` has to be created by hand).
+It is a bash script: run it as `./.deploy-to-aws.sh` or `bash .deploy-to-aws.sh`, not with `sh` (on Ubuntu `sh` is dash and fails with "Bad substitution"). The script stops with a message if `.env` or any variable is missing. If the AWS SSO session of `AWS_PROFILE` is missing or expired, the script runs `aws sso login --profile <profile>` itself (it opens the browser) and continues. This only applies to SSO profiles.
+
+The script is in the repository, so `git pull` is enough on the other computer (only `.env` has to be created by hand).
 
 The image is tagged `<version in package.json>_<git commit>`, for example `2.2.0_512f33b` (semver's `2.2.0+512f33b`, with `_` because Docker tags do not allow `+`). The script **aborts if there are uncommitted changes** (new or modified files that git does not ignore), because the tag must say exactly which commit the image was built from. So the release steps are: bump the version (see *Versioning*), commit, and run the script.
 
